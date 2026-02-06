@@ -1,26 +1,29 @@
 {
   "expo": {
-    "name": "buno-mikayla-react-native-navigation",
-    "slug": "buno-mikayla-react-native-navigation",
+    "name": "LEGO Shopping Cart",
+    "slug": "lego-shopping-cart",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
-    "userInterfaceStyle": "light",
-    "newArchEnabled": true,
+    "userInterfaceStyle": "automatic",
     "splash": {
-      "image": "./assets/splash-icon.png",
+      "image": "./assets/splash.png",
       "resizeMode": "contain",
-      "backgroundColor": "#ffffff"
+      "backgroundColor": "#F8E8EE"
     },
+    "assetBundlePatterns": [
+      "**/*"
+    ],
     "ios": {
-      "supportsTablet": true
+      "supportsTablet": true,
+      "bundleIdentifier": "com.yourcompany.legocart"
     },
     "android": {
       "adaptiveIcon": {
         "foregroundImage": "./assets/adaptive-icon.png",
-        "backgroundColor": "#ffffff"
+        "backgroundColor": "#F8E8EE"
       },
-      "edgeToEdgeEnabled": true
+      "package": "com.yourcompany.legocart"
     },
     "web": {
       "favicon": "./assets/favicon.png"

@@ -22,6 +22,13 @@ export const getStyles = (theme: Theme) =>
       fontSize: 40,
       marginRight: 12,
     },
+    productImage: {
+      width: 60,
+      height: 60,
+      borderRadius: 8,
+      marginRight: 12,
+      resizeMode: 'cover',
+    },
     infoContainer: {
       flex: 1,
     },

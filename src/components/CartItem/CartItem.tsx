@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text, Pressable } from 'react-native';
+import { View, Text, Pressable, Image } from 'react-native';
 import { CartItem as CartItemType } from '../../types';
 import { useCart } from '../../context/CartContext';
 import { useTheme } from '../../context/ThemeContext';
@@ -16,7 +16,11 @@ const CartItem: React.FC<CartItemProps> = ({ item }) => {
 
   return (
     <View style={styles.container}>
-      <Text style={styles.emoji}>{item.image}</Text>
+      {typeof item.image === 'string' ? (
+        <Text style={styles.emoji}>{item.image}</Text>
+      ) : (
+        <Image source={item.image} style={styles.productImage} />
+      )}
       <View style={styles.infoContainer}>
         <Text style={styles.name} numberOfLines={2}>
           {item.name}

@@ -8,10 +8,7 @@ import { useCart } from '../../context/CartContext';
 import { useTheme } from '../../context/ThemeContext';
 import { getStyles } from './Checkout.styles';
 
-type CheckoutScreenNavigationProp = NativeStackNavigationProp
-  RootStackParamList,
-  'Checkout'
->;
+type CheckoutScreenNavigationProp = NativeStackNavigationProp<RootStackParamList, 'Checkout'>;
 
 const CheckoutScreen = () => {
   const navigation = useNavigation<CheckoutScreenNavigationProp>();

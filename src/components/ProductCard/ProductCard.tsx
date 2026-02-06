@@ -1,27 +1,24 @@
 import React from 'react';
-import { View, Text, Pressable, Alert } from 'react-native';
+import { View, Text, Pressable, Image } from 'react-native';
 import { Product } from '../../types';
-import { useCart } from '../../context/CartContext';
 import { useTheme } from '../../context/ThemeContext';
 import { getStyles } from './ProductCard.styles';
 
 interface ProductCardProps {
   product: Product;
+  onPress: () => void;
 }
 
-const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
-  const { addToCart } = useCart();
+const ProductCard: React.FC<ProductCardProps> = ({ product, onPress }) => {
   const { theme } = useTheme();
   const styles = getStyles(theme);
 
-  const handleAddToCart = () => {
-    addToCart(product);
-    Alert.alert('Success', `${product.name} added to cart!`, [{ text: 'OK' }]);
-  };
-
   return (
-    <View style={styles.container}>
-      <Text style={styles.emoji}>{product.image}</Text>
+    <Pressable
+      onPress={onPress}
+      style={({ pressed }) => [styles.container, pressed && styles.pressed]}
+    >
+      <Image source={product.image} style={styles.productImage} resizeMode="cover" />
       <View style={styles.infoContainer}>
         <Text style={styles.name} numberOfLines={2}>
           {product.name}
@@ -29,15 +26,14 @@ const ProductCard: React.FC<ProductCardProps> = ({ product }) => {
         <Text style={styles.description} numberOfLines={1}>
           {product.description}
         </Text>
-        <Text style={styles.price}>${product.price.toFixed(2)}</Text>
+        <View style={styles.priceRow}>
+          <Text style={styles.price}>${product.price.toFixed(2)}</Text>
+          <View style={styles.viewButton}>
+            <Text style={styles.viewButtonText}>View ›</Text>
+          </View>
+        </View>
       </View>
-      <Pressable
-        onPress={handleAddToCart}
-        style={({ pressed }) => [styles.button, pressed && styles.buttonPressed]}
-      >
-        <Text style={styles.buttonText}>Add to Cart</Text>
-      </Pressable>
-    </View>
+    </Pressable>
   );
 };
 

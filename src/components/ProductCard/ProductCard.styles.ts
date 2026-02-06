@@ -21,6 +21,13 @@ export const getStyles = (theme: Theme) =>
       textAlign: 'center',
       marginBottom: 12,
     },
+    productImage: {
+      width: '100%',
+      height: 200,
+      borderRadius: 12,
+      marginBottom: 12,
+      resizeMode: 'cover',
+    },
     infoContainer: {
       marginBottom: 12,
     },
